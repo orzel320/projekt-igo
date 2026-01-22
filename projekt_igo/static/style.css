@@ -1,0 +1,460 @@
+/* --- RESET I BAZA --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f5f5f5;
+    color: #1f2833;
+    line-height: 1.6;
+}
+
+/* --- NAGŁÓWEK --- */
+/* --- NAGŁÓWEK (POPRAWIONY) --- */
+header {
+    background-color: #003767; /* Ciemny granat */
+    color: #ffffff !important; /* Wymuszamy biały tekst */
+    padding: 15px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+header .logo {
+    color: #ffffff; /* Biały tekst logo */
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Pola logowania - wyraźny kontrast */
+#login-forms input {
+    background-color: #ffffff;
+    color: #000000; /* Czarny tekst wpisywany */
+    border: 2px solid #3e6b99;
+    padding: 8px 12px;
+    border-radius: 4px;
+    outline: none;
+}
+
+#login-forms input::placeholder {
+    color: #666; /* Szary placeholder, żeby był czytelny na białym tle */
+}
+
+/* Tekst użytkownika po zalogowaniu */
+#user-info {
+    color: #ffffff;
+}
+
+/* --- RWD dla Header --- */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    #auth-panel, #login-forms {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    #login-forms input, #login-forms button {
+        width: 100%;
+    }
+}
+
+/* --- GLÓWNY LAYOUT --- */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 80vh;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #0b0c10;
+    border-bottom: 3px solid #db3236;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #003767;
+}
+
+/* --- FORMULARZE I SEKCJE --- */
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.expert-section {
+    border: 2px solid #0052a5;
+    background-color: #eef6ff;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #444;
+    display: block;
+    margin-top: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Auth inputs w headerze są mniejsze */
+#auth-panel input {
+    width: auto;
+}
+
+.geo-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- PRZYCISKI --- */
+button {
+    font-family: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-login, #btn-register { background-color: #004b8d; color: white; }
+#btn-login:hover { background-color: #003767; }
+
+.btn-submit {
+    background-color: #a80000;
+    color: white;
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+}
+.btn-submit:hover { background-color: #8a0000; }
+
+#btn-geo, #btn-load { background: #e0e0e0; color: #333; }
+#btn-geo:hover { background: #d0d0d0; }
+
+.btn-approve { background: #28a745; color: white; margin-right: 5px; }
+.btn-reject { background: #dc3545; color: white; }
+.btn-delete { background: #c82333; color: white; width: 100%; margin-top: 10px; }
+
+/* --- TABELA --- */
+table {
+    border-collapse: separate; /* Wymagane dla border-radius */
+    border-spacing: 0 10px; /* Odstępy między wierszami */
+}
+
+tr {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+tr:hover {
+    transform: scale(1.01);
+}
+
+td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+td {
+    padding: 15px;
+    border: none; /* Usuwamy stare linie */
+}
+
+thead th {
+    background: transparent;
+    color: #666;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- KAFELKI --- */
+#approved-container {
+    display: grid;
+    /* Automatyczna siatka: karty mają min 280px, wypełniają rzędy */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 25px; /* Wyraźny odstęp między kafelkami */
+    padding: 10px 0;
+}
+
+.sighting-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden; /* Ważne: ucina wszystko co wystaje poza zaokrąglenia */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08); /* Miękki cień */
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column; /* Układ pionowy wewnątrz karty */
+    border: 1px solid #eee; /* Delikatna ramka */
+}
+
+.sighting-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card-img {
+    width: 100%;
+    height: 250px; /* Stała wysokość zdjęcia */
+    background-color: #f0f0f0; 
+    
+    /* --- KLUCZOWA ZMIANA: COVER --- */
+    /* Zdjęcie wypełnia cały obszar (ucinając boki), brak szarych pasów */
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    cursor: zoom-in;
+    position: relative;
+}
+
+/* Opcjonalnie: ikona lupy na zdjęciu po najechaniu */
+.card-img:hover::after {
+    content: '🔍';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: white;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    pointer-events: none;
+}
+
+.card-content {
+    padding: 20px;
+    background: white;
+    flex-grow: 1; /* Wypełnia resztę karty */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-content h3 {
+    margin: 0 0 10px 0;
+    color: #003767;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.card-content .meta {
+    font-size: 0.9rem;
+    color: #555;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: auto; /* Dopycha metadane do dołu karty */
+}
+
+/* --- KATALOG GATUNKÓW (Zwijany) --- */
+details {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+summary.catalog-summary {
+    padding: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #003767;
+    color: white;
+    list-style: none; /* Ukrywa domyślny trójkącik (w niektórych przeglądarkach) */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+summary.catalog-summary::after {
+    content: '+'; 
+    font-size: 1.5rem;
+}
+
+details[open] summary.catalog-summary::after {
+    content: '-';
+}
+
+.catalog-content {
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* --- LIGHTBOX (OKNO POWIĘKSZENIA) --- */
+#lightbox-modal {
+    display: none; /* Domyślnie ukryte */
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9); /* Czarne półprzezroczyste tło */
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+}
+
+#lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 5px solid white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border-radius: 4px;
+}
+
+/* --- TOAST NOTIFICATIONS --- */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.toast {
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    min-width: 250px;
+}
+
+.toast-success { background-color: #28a745; }
+.toast-error { background-color: #dc3545; }
+.toast-info { background-color: #17a2b8; }
+
+
+input[type="file"] {
+    display: none;
+}
+
+.custom-file-upload {
+    display: block;
+    border: 2px dashed #ccc;
+    background-color: #fafafa;
+    color: #555;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    margin-bottom: 15px;
+}
+
+.custom-file-upload:hover {
+    border-color: #003767;
+    background-color: #eef6ff;
+    color: #003767;
+}
+
+.badge-category {
+    background-color: #e2e6ea;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
+/* --- STYL PODGLĄDU PLIKU --- */
+
+/* Miniaturka wewnątrz pola uploadu */
+.preview-thumb {
+    max-height: 150px;
+    max-width: 100%;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Stan po wybraniu pliku (np. zielona ramka) */
+.custom-file-upload.file-selected {
+    border: 2px solid #28a745; /* Zielona ramka sukcesu */
+    background-color: #f0fff4;
+    color: #28a745;
+    padding: 15px; /* Nieco mniejszy padding, bo mamy duży obrazek */
+}
+
+.file-info {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* --- MODALE I OVERLAY --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Przyciemnienie tła */
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px); /* Efekt rozmycia tła */
+}
+
+.modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-box h3 { margin-top: 0; color: #003767; }
+.modal-box p { margin: 15px 0 25px 0; color: #555; }
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Style przycisków w modalu */
+.btn-secondary { background: #ccc; color: #333; }
+.btn-secondary:hover { background: #bbb; }
+.btn-primary { background: #003767; color: white; }
+.btn-primary:hover { background: #002a4d; }
+
+/* --- STOPKA --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #002a4d;
+    color: #ccc;
+    font-size: 0.8rem;
+    margin-top: 40px;
+}
